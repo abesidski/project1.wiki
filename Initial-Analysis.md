@@ -13,3 +13,6 @@ While researching this project, I encountered articles suggesting that some comp
 As such, I will not focus on searching for out-of-the-box solutions but will instead define a neighborhood from first principles, score it using data relevant to single-family rentals (SFRs), and base my approach on available data within this condensed timeframe.
 
 Additionally, because we are prioritizing quick progress, this system will be developed as a minimum viable product (MVP) that can be iterated upon over time. While the final system may become sophisticated, the goal of this version is to deliver actionable insights quickly for the real estate team.
+
+# Introduction
+

@@ -16,7 +16,7 @@ Additionally, because we are prioritizing quick progress, this system will be de
 
 # Big picture
 
-## Neighborhood vs Region
+## Neighborhood vs Geographic Region
 
 The problem statement statement calls for an approach relying on recent sales within a geographic region, coupled with a neighborhood score.  On one hand a neighborhood should be relatively compact, because we want its score to be a good representation of the homes inside it.  On the other hand we may need to look outside the neighborhood for recent sales, given that real estate is illiquid and we may not find enough relevant sales within the neighborhood.   By making the design flexible to different neighborhood and region geographies, we will have the flexibility to make our neighborhoods more optimal.
 

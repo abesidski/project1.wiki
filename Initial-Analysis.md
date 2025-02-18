@@ -58,14 +58,15 @@ Despite these limitations, Census Tracts remain a widely used and interpretable 
 
 ## Factors
 
-The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore further, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs.  Factors may be adjusted or replaced if data availability or effectiveness proves insufficient.  Additionally, we are working towards and MVP, so this should only be viewed as a starting point.
+The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore further, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs.  Factors may be adjusted or replaced if data availability or effectiveness proves insufficient.  Data sources would have to be researched and tested to confirm their functional and technical viability.  Consistency and accuracy will be key to getting meaningful scores, and I would be inclined to use paid data in situations where free data is either incomplete, requires extensive transformation, or does not instill confidence.  Prices would have to be evaluated in the context of the the overall Stone Ridge SFR business.
 
 ### Economic Strength
 * Median Household Income (Census ACS, Tract-Level, Annual Update) – Higher income suggests greater affordability and rental stability.
 * Unemployment Rate (Census ACS, Tract-Level, Annual Update) – High unemployment can indicate economic instability and rental risk.
 ### Real Estate Market
 * Home Price Appreciation (Redfin API, Zip-Level, Monthly Update) – Tracks housing market growth, signaling desirability and investment potential.
-* Rental Yield (HUD FMR API, Zip-Level, Annual Update; Zillow API, Zip-Level, Monthly Update) – Measures potential rental income relative to home prices. Will be interpolated to Census Tract level using address-weighted allocation.
+* Rental Yield (Zillow API, Zip-Level, Monthly Update; ATTOM/CoreLogic (Paid), County-Level, Monthly Update; HUD FMR API, ZIP-Level, Annual Update) – Measures potential rental income relative to home prices. ATTOM and CoreLogic provide pre-calculated rental yield metrics that may be used as an alternative to using FMR and home price data from another source. 
+
 ### Market Liquidity
 * Days on Market (Redfin API, Zip-Level, Monthly Update) – Indicates how quickly homes sell, reflecting demand. Will be interpolated to Census Tract level.
 ### Livability
@@ -83,12 +84,12 @@ Since this is an initial approach, I acknowledge that some data sources may:
 * **Be less relevant than expected** – Factors will be revised based on practical effectiveness in valuation models.
 
 ## Score
-The score is computed as a weighted sum of selected factors. Since factors use different scales, a normalization process needs to be researched and then applied to ensure comparability of factors and to ensure score comparability across regions.
+The score is computed as a weighted sum of selected factors. Since factors use different scales, a normalization process needs to be researched and then applied to ensure comparability of factors within a score, as well as score comparability across regions.
 
 Factor weights can be assigned using an initial expert-driven approach, with the potential for regression-based optimization in the future:
 
-* **Expert-Driven Weighting (Initial Implementation)** – The first iteration will use weights based on real estate analyst insights and industry knowledge. These will be fine-tuned through iterative testing and validation.
-* **Regression-Based Weighting (Future Optimization)** – If sufficient historical data on home valuations and rental performance becomes available, a regression analysis will be performed to determine the statistical impact of each factor on investment returns. This would allow for data-driven weight adjustments, improving accuracy.
+* **Expert-Driven Weighting** – The first iteration will use weights based on real estate analyst insights and industry knowledge. These will be fine-tuned through iterative testing and validation.
+* **Regression-Based Weighting** – If sufficient historical data on home valuations and rental performance becomes available, a regression analysis will be performed to determine the statistical impact of each factor on investment returns. This would allow for data-driven weight adjustments, improving accuracy.
 
 # Portfolio Performance
 
@@ -96,10 +97,11 @@ Factor weights can be assigned using an initial expert-driven approach, with the
 
 The problem statement calls for analysis of portfolio properties, which requires in-house information on holdings and their performance.  Since gathering this data is outside the scope of our project I will only describe roughly what is needed, and how to store it for analysis.  First, we need to collect property characteristics (year_built, location, bedrooms, bathrooms, etc...).  Second, we will need the financial metrics relevant to the real estate desk (rental income, operating expenses, market value, etc...).    The data will be stored across two tables:
 * property - { PK property_id, lat, long, address, bedrooms, bathrooms, year_built, etc... }
-* position - { PK date, PK property_id, rental_income, property_value, operating_expenses, etc... }.  The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched further (e.g. rental income over last month, last year, or other)
+* position - { PK date, PK property_id, rental_income, property_value, operating_expenses, etc... }.  
+The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly due to illiquidity of the market, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched as well (e.g. rental income over last month, last year, or other)
 
 ## Analysis tools
-The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  They are a good match for business intelligence (BI) solutions such as Tableau, and others.  Mapping capabilities are also available in some BI tools, making an even stronger case for using them.  Using such tools would also enable quicker delivery with potentially richer functionality than what we could build from scratch.
+The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  They are a good match for business intelligence (BI) solutions such as Tableau, and others.  Mapping capabilities are also available in some BI tools, making an even stronger case for using them.  Using such tools would also enable quicker delivery with potentially richer functionality than what we could build from scratch.  A custom build would be deferred unless we encounter specific scenarios where BI tools do not suffice.
  
 The BI tools will need to be evaluated to make sure that they can
 * Aggregate on the various geographic dimensions, or by stratified neighborhood scores.  
@@ -107,6 +109,22 @@ The BI tools will need to be evaluated to make sure that they can
 * Ideally support maps such that we could break down portfolio performance intuitively
 
 # Technical Details
+
+## Database selection
+We need a GIS-enabled database to handle spatial queries and integrate with external data sources.  Several databases provide GIS support, including PostGIS (PostgreSQL), Snowflake, and Microsoft SQL Server.  We are choosing PostGIS because it:
+* has full GIS capabilities for spatial joins, mapping Census Tracts, ZIPs, and properties.
+* is Cost-effective and open-source compared to proprietary solutions.
+* natively integrates with Tableau and Power BI for analysis.
+* has AWS-managed options simplify scaling and maintenance.
+Other options can be considered in the future, but will not be a focus of this project due to time constraints.
+
+## External Data
+We will need to ensure that all required data sets are programmatically accessible, meaning they can be reliably retrieved and updated without manual intervention. This includes integration via APIs, FTP, or other automated data pipelines.
+
+Key considerations include:
+* **Geographic Mapping** – Some sources, such as real estate and rental data, are provided at the ZIP or county level and must be mapped to Census Tracts for consistency.
+* **Data Completeness & Consistency** – Certain sources, like HUD’s FMR, provide only partial insights (e.g., rental prices without home values), requiring merging with other data sets. This increases complexity and introduces the risk of mismatched or inconsistent data.
+* **Vendor-Provided Data** – Commercial providers like ATTOM and CoreLogic offer pre-calculated rental yields and cap rates, which could simplify analysis and reduce data integration risks, but their cost must be evaluated.
 
 # Next Steps
 ## Database Design

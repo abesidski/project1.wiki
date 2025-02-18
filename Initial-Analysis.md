@@ -21,7 +21,7 @@ The deliverables for this project include:
 
 # Context
 
-Since our problem statement seeks a detailed answer to what neighborhoods are and how we should score them, I will not focus on searching for out-of-the-box solutions but will instead define a neighborhood from first principles, score it using data relevant to single-family rentals (SFRs), and keep my approach practical to make sure that it can result in a viable product.
+Rather than relying on out-of-the-box solutions, I will define neighborhoods from first principles, develop a scoring approach tailored to single-family rentals (SFRs), and keep my approach practical to make sure that it can result in a viable product.
 
 Additionally, because we are prioritizing quick progress, this system will be developed as a minimum viable product (MVP) that can be iterated upon over time. While the final system may become sophisticated, the goal of this version is to deliver actionable insights quickly for the real estate team.
 
@@ -31,7 +31,7 @@ Finally, beyond this exercise, I would collaborate with the real estate desk to 
 
 ## Neighborhood vs Geographic Region
 
-The problem statement calls for an approach that relies on recent sales within a geographic region, coupled with a neighborhood score. On one hand, a neighborhood should be relatively compact so that its score accurately represents the homes within it. On the other hand, we may need to look beyond the neighborhood for recent sales, given that real estate is illiquid and there may not be enough relevant transactions within the neighborhood itself. By designing the system to accommodate different neighborhood and region definitions, we can optimize neighborhood boundaries while allowing flexibility in how comparable sales are sourced (e.g., using ZIP Codes or distance-based searches).
+The problem statement calls for an approach that relies on recent sales within a geographic region, coupled with a neighborhood score. On one hand, a neighborhood should be relatively compact so that its score accurately represents the homes within it. On the other hand, we may need to look beyond the neighborhood for recent sales, given that real estate is illiquid and there may not be enough relevant transactions within the neighborhood itself. The system will decouple neighborhood and region definitions, allowing comparable sales to be sourced dynamically (e.g., via ZIP Codes or distance-based searches).
 
 ## What is not covered
 1. **Transaction capture** - In order to analyze our portfolio's performance, a substantial amount of in-house data will need to be made available.  Rental income and past valuations will drive gross yield, while operating expenses will contribute to CAP rates.  We will assume that another system, capturing all relevant real estate transactions already exists and can be used to feed our analysis platform on-demand.
@@ -40,7 +40,7 @@ The problem statement calls for an approach that relies on recent sales within a
 # Neighborhood Score
 ## Boundaries
 
-A well-defined neighborhood should reflect consistency among homes, meaning that properties within it share similar demographic, economic, and real estate characteristics. The U.S. Census Bureau designs Census Tracts with this principle in mind, aiming to create areas that are socio-economically homogeneous while maintaining a manageable population size. Given these properties, Census Tracts provide an effective, data-driven way to define neighborhoods for real estate analysis.
+A well-defined neighborhood should reflect consistency among homes, meaning that properties within it share similar demographic, economic, and real estate characteristics. The U.S. Census Bureau designs Census Tracts with this principle in mind, aiming to create areas that are socio-economically homogeneous while maintaining a manageable population size. Given these properties, Census Tracts offer a structured and data-rich way to approximate neighborhoods for real estate analysis.
 
 While more sophisticated, dynamically generated neighborhood definitions could be explored in the future, this initial approach prioritizes a structured and well-established framework that ensures practicality, data availability, and interpretability. 
 
@@ -74,7 +74,7 @@ The Neighborhood Score is intended to measure the economic conditions, real esta
 * Unemployment Rate (Census ACS, Tract-Level, Annual Update) – High unemployment can indicate economic instability and rental risk.
 ### Real Estate Market
 * Home Price Appreciation (Redfin API, Zip-Level, Monthly Update) – Tracks housing market growth, signaling desirability and investment potential.
-* Rental Yield (Zillow API, Zip-Level, Monthly Update; ATTOM/CoreLogic (Paid), County-Level, Monthly Update; HUD FMR API, ZIP-Level, Annual Update) – Measures potential rental income relative to home prices. ATTOM and CoreLogic provide pre-calculated rental yield metrics that may be used as an alternative to using FMR and home price data from another source. 
+* Rental Yield (Zillow API, Zip-Level, Monthly Update; ATTOM/CoreLogic (Paid), County-Level, Monthly Update; HUD FMR API, ZIP-Level, Annual Update) – Measures potential rental income relative to home prices. ATTOM and CoreLogic offer pre-calculated rental yield metrics, which could serve as an alternative to computed values, provided access is feasible. 
 
 ### Market Liquidity
 * Days on Market (Redfin API, Zip-Level, Monthly Update) – Indicates how quickly homes sell, reflecting demand. Will be interpolated to Census Tract level.
@@ -86,11 +86,11 @@ The Neighborhood Score is intended to measure the economic conditions, real esta
 These factors were chosen based on their importance in real estate investment decisions and availability from structured datasets. Economic indicators help assess tenant stability and affordability, real estate market factors capture property appreciation and rental income potential, and livability metrics influence long-term demand and property performance.
 
 ### Potential Data Gaps and Adjustments
-Since this is an initial approach, I acknowledge that some data sources may:
+I acknowledge that some data sources may:
 
 * **Lack Census Tract granularity** – ZIP-level data will be allocated to Census Tracts when necessary.
-* **Have infrequent updates** – Alternative sources may need to be explored for more real-time insights.
-* **Be less relevant than expected** – Factors will be revised based on practical effectiveness in valuation models.
+* **Have infrequent updates** – Alternative sources may need to be explored for more frequent insights.
+* **Be less relevant than expected** – Factors and datasets will be revised based on practical effectiveness in valuation models.
 
 ## Score
 The score is computed as a weighted sum of selected factors. Since factors use different scales, a normalization process needs to be researched and then applied to ensure comparability of factors within a score, as well as score comparability across regions.
@@ -110,7 +110,7 @@ The problem statement calls for analysis of portfolio properties, which requires
 The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly due to illiquidity of the market, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched as well (e.g. rental income over last month, last year, or other)
 
 ## Analysis tools
-The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  They are a good match for business intelligence (BI) solutions such as Tableau, and others.  Mapping capabilities are also available in some BI tools, making an even stronger case for using them.  Using such tools would also enable quicker delivery with potentially richer functionality than what we could build from scratch.  A custom build would be deferred unless we encounter specific scenarios where BI tools do not suffice.
+The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  They are a good match for business intelligence (BI) solutions such as Tableau, and others.  Many BI tools include built-in mapping capabilities, further supporting their use for this project.  Using such tools would also enable quicker delivery with potentially richer functionality than what we could build from scratch.  A custom build can be considered in the future, if we encounter specific scenarios where BI tools do not suffice.
  
 The BI tools will need to be evaluated to make sure that they can
 * Aggregate on the various geographic dimensions, or by stratified neighborhood scores.  
@@ -163,7 +163,7 @@ BI mockups are needed to demonstrate that this technology is the right fit for t
 Beyond this initial analysis there are areas that need further development to ensure my proposal aligns with the requirements. The following steps will help refine the approach and demonstrate feasibility:
 
 ## Improve the "Neighborhood Score" by Prioritizing Factors & Evaluating Vendor Data
-Factor Prioritization – We need to further assess which factors are most impactful vs. most challenging to integrate in terms of availability, cost, and effort.
+Factor Prioritization – Further assessment is required to determine which factors offer the best trade-off between impact, availability, and integration effort.
 Vendor Data Evaluation – ATTOM and CoreLogic provide precomputed real estate metrics (e.g., rental yields, cap rates). We should explore how these compare to public datasets.
 
 ## Demonstrate Data Integration & Model Readiness for BI Tools

@@ -160,9 +160,21 @@ We need a BI solution that:
 BI mockups are needed to demonstrate that this technology is the right fit for the problem.  However integrating real data is beyond project scope.  So I will create static UI mockups using a wireframing tool, and only look into rendering with Tableau or alternatives if there is some time left in the end.
 
 # Next Steps
-## Database Design
-## Reference Data
-* Map census tracts to counties and states
-## Sample Data
-## Evaluate BI tools
-* Make sure we can drill down to property details
+Beyond this initial analysis there are areas that need further development to ensure my proposal aligns with the requirements. The following steps will help refine the approach and demonstrate feasibility:
+
+## Improve the "Neighborhood Score" by Prioritizing Factors & Evaluating Vendor Data
+Factor Prioritization – We need to further assess which factors are most impactful vs. most challenging to integrate in terms of availability, cost, and effort.
+Vendor Data Evaluation – ATTOM and CoreLogic provide precomputed real estate metrics (e.g., rental yields, cap rates). We should explore how these compare to public datasets.
+
+## Demonstrate Data Integration & Model Readiness for BI Tools
+* Ingest sample property data (using Tricon as an example) and merge it with geographic and financial datasets to confirm feasibility.
+* Ensure geographic alignment, correctly associating properties with Census Tracts and ZIP Codes.
+* Structure the data for BI tools, showing that portfolio-wide and property-level insights can be effectively queried and visualized.
+
+## Refine BI Tool Mockups to Emphasize Portfolio Insights
+* Portfolio-Centric View – Create mockups to focus on held properties, with neighborhood data as supporting context.  Make sure that we can see relative values across geographic regions and that we could support displaying additional regional data to evaluate performance drivers.
+* Drill-Down Analysis – Ensure our BI approach allows users to explore insights at different levels, from portfolio-wide summaries down to individual property details.
+
+## Address Risk Factors & Open Questions
+* Data Availability & Consistency – Acknowledge potential challenges with data completeness, geographic mapping, and merging multiple sources.
+* Alternative Approaches & Future Enhancements – Discuss possible refinements, such as additional financial metrics, that could be explored in later iterations.

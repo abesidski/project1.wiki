@@ -128,7 +128,7 @@ We need a GIS-enabled database to handle spatial queries and integrate with exte
 Other options can be considered in the future, but will not be a focus of this project due to time constraints.
 
 ## External Data
-We will need to ensure that all required data sets are programmatically accessible, meaning they can be reliably retrieved and updated without manual intervention. This includes integration via APIs, FTP, or other automated data pipelines.
+All required data sets must be programmatically accessible to ensure reliable retrieval and automated updates.  This includes integration via APIs, FTP, or other automated data pipelines.
 
 Key considerations include:
 * **Geographic Mapping** – Some sources, such as real estate and rental data, are provided at the ZIP or county level and must be mapped to Census Tracts for consistency.

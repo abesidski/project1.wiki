@@ -23,3 +23,30 @@ The problem statement calls for an approach that relies on recent sales within a
 ## What is not covered
 1. **Transaction capture** - In order to properly analyze our portfolio's performance, a substantial amount of in-house data will need to be made available.  Rental income and past valuations will drive gross yield, while operating expenses will contribute to CAP rates.  We will assume that another system, capturing all relevant real estate transactions already exists and can be used to feed our analysis platform on-demand.
 2. **Home valuation** - while it is the long-term objective, home valuation is not covered by the initial project requirements.  As such we will only make sure that our solution enables valuation down the line.  
+
+# Neighborhood Score
+## Boundaries
+
+While more sophisticated, dynamically generated neighborhood definitions could be explored in the future, we begin with a structured and well-established approach to ensure practicality, data availability, and interpretability. Our initial definition is based on Census Tracts, which are designed to group socially and economically similar populations within consistent geographic boundaries.
+
+A well-defined neighborhood should reflect consistency among homes, meaning that properties within it share similar demographic, economic, and real estate characteristics. The U.S. Census Bureau designs Census Tracts with this principle in mind, aiming to create areas that are socio-economically homogeneous while maintaining a manageable population size. Given these properties, Census Tracts provide an effective, data-driven way to define neighborhoods for real estate analysis.
+
+### Why Census Tracts?
+Stable & Consistent – Defined by the Census Bureau and updated only every 10 years, ensuring reliable historical comparisons.
+Designed for Homogeneity – Tracts aim to group similar populations and housing types, making them well-suited for real estate analysis.
+Rich Data Availability – Directly linked to Census ACS, FBI crime data, and economic indicators, enabling robust neighborhood scoring.
+Granular but Meaningful – Typically covering 4,000 residents, they provide detailed insights while maintaining statistical reliability.
+
+### Why Not ZIP Codes (ZCTAs)?
+Not Fixed Boundaries – USPS ZIP Codes frequently change, making them unreliable for long-term tracking.
+Too Large & Diverse – Many ZIPs contain mixed housing stock, reducing their usefulness for defining distinct investment areas.
+Lack of Demographic Data – While real estate platforms use ZIPs for home prices and rental yield, socio-economic data (e.g., income, employment) is not well-aligned with ZIP boundaries.
+
+### Why Not Dynamically Generated Neighborhoods?
+Too Complex for an MVP – While clustering methods (e.g., K-Means) could define data-driven neighborhoods, they introduce unnecessary complexity.
+Harder to Interpret – Unlike Census Tracts, dynamically generated areas do not align with public datasets, making analysis less comparable.
+
+## Factors
+## Score
+
+# Reference Data

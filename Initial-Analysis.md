@@ -23,7 +23,7 @@ Finally, beyond this exercise, I would collaborate with the real estate desk to 
 The problem statement calls for an approach that relies on recent sales within a geographic region, coupled with a neighborhood score. On one hand, a neighborhood should be relatively compact so that its score accurately represents the homes within it. On the other hand, we may need to look beyond the neighborhood for recent sales, given that real estate is illiquid and there may not be enough relevant transactions within the neighborhood itself. By designing the system to accommodate different neighborhood and region definitions, we can optimize neighborhood boundaries while allowing flexibility in how comparable sales are sourced (e.g., using ZIP Codes or distance-based searches).
 
 ## What is not covered
-1. **Transaction capture** - In order to properly analyze our portfolio's performance, a substantial amount of in-house data will need to be made available.  Rental income and past valuations will drive gross yield, while operating expenses will contribute to CAP rates.  We will assume that another system, capturing all relevant real estate transactions already exists and can be used to feed our analysis platform on-demand.
+1. **Transaction capture** - In order to analyze our portfolio's performance, a substantial amount of in-house data will need to be made available.  Rental income and past valuations will drive gross yield, while operating expenses will contribute to CAP rates.  We will assume that another system, capturing all relevant real estate transactions already exists and can be used to feed our analysis platform on-demand.
 2. **Home valuation** - while it is the long-term objective, home valuation is not covered by the initial project requirements.  As such we will only make sure that our solution enables valuation down the line.  
 
 # Neighborhood Score
@@ -87,6 +87,17 @@ Factor weights can be assigned using an initial expert-driven approach, with the
 
 * **Expert-Driven Weighting (Initial Implementation)** – The first iteration will use weights based on real estate analyst insights and industry knowledge. These will be fine-tuned through iterative testing and validation.
 * **Regression-Based Weighting (Future Optimization)** – If sufficient historical data on home valuations and rental performance becomes available, a regression analysis will be performed to determine the statistical impact of each factor on investment returns. This would allow for data-driven weight adjustments, improving accuracy.
+
+# Analysis Tools
+
+## In-house data requirements
+
+The problem statement calls for analysis of portfolio properties, which requires in-house information on holdings and their performance.  Since gathering this data is outside the scope of our project I will only describe roughly what is needed, and how to store it for analysis.  First, we need to collect property characteristics (year_built, location, bedrooms, bathrooms, etc...).  Second, we will need the financial metrics relevant to the real estate desk (rental income, operating expenses, market value, etc...).    The data will be stored across two tables:
+* property - { PK property_id, lat, long, address, bedrooms, bathrooms, year_built, etc... }
+* position - { PK date, PK property_id, rental_income, property_value, operating_expenses, etc... }.  The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched further (e.g. rental income over last month, last year, or other)
+
+## Analysis tools
+ 
 
 # Next Steps
 ## Reference Data

@@ -8,6 +8,17 @@ The second portion of this project is to develop a set of tools to reason about 
 
 As a starting point create a portfolio of homes by scraping data from the [Tricon Residential](https://triconresidential.com/) website and layer in additional data and analysis that you may want to prove out from there.
 
+The deliverables for this project include:
+
+* Any code, slides or other supporting material you may have written in working on this project.
+* A presentation (approximately one hour, including about 15 minutes of Q&A) describing the product that you propose to build including:
+   * An analysis of existing vendor products and services that may be licensed instead of building this product.
+   * An inventory of vendor products or datasets that you may license to build this product.
+   * A technical roadmap for the delivery of this product.
+   * Mockups for the UI/UX of the product.
+   * An inventory of risk factors to the successful delivery of the product.
+   * A discussion of any interesting things that you learned, things you would be interested to learn more about, and things you wish you could unlearn.
+
 # Context
 
 While researching this project, I encountered articles suggesting that some companies, such as CoreLogic, might solve many aspects of the valuation problem, including their own dynamic neighborhood definitions and valuation models. However, our problem statement seeks a detailed answer to what neighborhoods are and how we would go about scoring them.
@@ -125,6 +136,30 @@ Key considerations include:
 * **Geographic Mapping** – Some sources, such as real estate and rental data, are provided at the ZIP or county level and must be mapped to Census Tracts for consistency.
 * **Data Completeness & Consistency** – Certain sources, like HUD’s FMR, provide only partial insights (e.g., rental prices without home values), requiring merging with other data sets. This increases complexity and introduces the risk of mismatched or inconsistent data.
 * **Vendor-Provided Data** – Commercial providers like ATTOM and CoreLogic offer pre-calculated rental yields and cap rates, which could simplify analysis and reduce data integration risks, but their cost must be evaluated.
+* **Reference Data** – We will track Census Tracts with their boundaries and counties, as well as ZIP Codes (ZCTAs), and potentially other data as needed.  This type of information should be available free of charge from the US government. 
+
+## Data Ingestion & Processing
+
+We will implement an automated pipeline to retrieve, clean, and integrate external data efficiently. Data will be pulled via APIs, FTP, or batch downloads on a scheduled basis, stored in staging tables, processed for consistency, and then mapped to the correct geographic level.
+
+Key processing steps:
+
+* **Automated Retrieval** – APIs like Census, Redfin, and HUD will be queried at regular intervals (e.g., monthly for real estate, annually for Census). Batch downloads will be used where APIs are unavailable.
+* **Staging & Cleaning** – Incoming data will be stored in raw form, and checked for missing values or bad data prior to loading into final tables.  An interesting question will be how to normalize factor data, because we would like to compare neighborhood scores across regions, and therefore individual factors would have to be comparable across regions as well.
+* **Geographic Mapping** – ZIP or county-level data (e.g., home prices, rental yields) will be allocated to Census Tracts.
+
+## BI Tool
+Project requirements call for "Mockups for the UI/UX of the product".  So my focus will be on evaluating BI tools and demonstrating how the data will be visualized, rather than building a working system.
+
+### BI Tool Requirements
+We need a BI solution that:
+* Handles required data relationships efficiently – Linking properties to their financials and neighborhood context.
+* Supports interactive filtering and grouping – Allowing investors to explore their holdings by various dimension attributes and metrics.
+* Enables property-level drill-downs – Viewing individual asset details, including purchase price, rental income, cap rate, etc...
+* Provides geospatial visualization – To display held properties on a map, perhaps color-coded by performance metrics.
+
+### BI Mockups
+BI mockups are needed to demonstrate that this technology is the right fit for the problem.  However integrating real data is beyond project scope.  So I will create static UI mockups using a wireframing tool, and only look into rendering with Tableau or alternatives if there is some time left in the end.
 
 # Next Steps
 ## Database Design

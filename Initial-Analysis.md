@@ -99,8 +99,13 @@ The problem statement calls for analysis of portfolio properties, which requires
 * position - { PK date, PK property_id, rental_income, property_value, operating_expenses, etc... }.  The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched further (e.g. rental income over last month, last year, or other)
 
 ## Analysis tools
-The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  These requirements requirements are a good match for business intelligence (BI) solutions such as Tableu, and others.  Mapping capabilities are also available in some BI tools, making an even stronger case for using them. 
+The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  They are a good match for business intelligence (BI) solutions such as Tableau, and others.  Mapping capabilities are also available in some BI tools, making an even stronger case for using them.  Using such tools would also enable quicker delivery with potentially richer functionality than what we could build from scratch.
  
+The BI tools will need to be evaluated to make sure that they can
+* Aggregate on the various geographic dimensions, or by stratified neighborhood scores.  
+* Perform drill downs into individual properties
+* Ideally support maps such that we could break down portfolio performance intuitively
+
 # Technical Details
 
 # Next Steps

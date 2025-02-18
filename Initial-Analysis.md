@@ -14,6 +14,8 @@ As such, I will not focus on searching for out-of-the-box solutions but will ins
 
 Additionally, because we are prioritizing quick progress, this system will be developed as a minimum viable product (MVP) that can be iterated upon over time. While the final system may become sophisticated, the goal of this version is to deliver actionable insights quickly for the real estate team.
 
+Finally, beyond this exercise, I would collaborate with the real estate desk to receive guidance and refine the approach.
+
 # Big picture
 
 ## Neighborhood vs Geographic Region

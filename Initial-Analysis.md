@@ -6,6 +6,8 @@ The first portion of this project is to develop a proposal for calculating a “
 
 The second portion of this project is to develop a set of tools to reason about the portfolio and evaluate its performance.  The tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio.  There are existing vendor products that perform these functions, so an analysis of these tools should be part of the determination if the product will be built from scratch versus integrations with any third-party tools or software.
 
+As a starting point create a portfolio of homes by scraping data from the [Tricon Residential](https://triconresidential.com/) website and layer in additional data and analysis that you may want to prove out from there.
+
 # Context
 
 While researching this project, I encountered articles suggesting that some companies, such as CoreLogic, might solve many aspects of the valuation problem, including their own dynamic neighborhood definitions and valuation models. However, our problem statement seeks a detailed answer to what neighborhoods are and how we would go about scoring them.
@@ -88,7 +90,7 @@ Factor weights can be assigned using an initial expert-driven approach, with the
 * **Expert-Driven Weighting (Initial Implementation)** – The first iteration will use weights based on real estate analyst insights and industry knowledge. These will be fine-tuned through iterative testing and validation.
 * **Regression-Based Weighting (Future Optimization)** – If sufficient historical data on home valuations and rental performance becomes available, a regression analysis will be performed to determine the statistical impact of each factor on investment returns. This would allow for data-driven weight adjustments, improving accuracy.
 
-# Analysis Tools
+# Portfolio Performance
 
 ## In-house data requirements
 
@@ -97,7 +99,14 @@ The problem statement calls for analysis of portfolio properties, which requires
 * position - { PK date, PK property_id, rental_income, property_value, operating_expenses, etc... }.  The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched further (e.g. rental income over last month, last year, or other)
 
 ## Analysis tools
+The requirements state that "the tools should be able to aggregate and filter by different dimensions, show relative values across different geographic regions, and provide drill down details about each of the homes in the portfolio."  These requirements requirements are a good match for business intelligence (BI) solutions such as Tableu, and others.  Mapping capabilities are also available in some BI tools, making an even stronger case for using them. 
  
+# Technical Details
 
 # Next Steps
+## Database Design
 ## Reference Data
+* Map census tracts to counties and states
+## Sample Data
+## Evaluate BI tools
+* Make sure we can drill down to property details

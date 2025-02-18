@@ -27,24 +27,30 @@ The problem statement calls for an approach that relies on recent sales within a
 # Neighborhood Score
 ## Boundaries
 
-While more sophisticated, dynamically generated neighborhood definitions could be explored in the future, we begin with a structured and well-established approach to ensure practicality, data availability, and interpretability. Our initial definition is based on Census Tracts, which are designed to group socially and economically similar populations within consistent geographic boundaries.
-
 A well-defined neighborhood should reflect consistency among homes, meaning that properties within it share similar demographic, economic, and real estate characteristics. The U.S. Census Bureau designs Census Tracts with this principle in mind, aiming to create areas that are socio-economically homogeneous while maintaining a manageable population size. Given these properties, Census Tracts provide an effective, data-driven way to define neighborhoods for real estate analysis.
 
+While more sophisticated, dynamically generated neighborhood definitions could be explored in the future, this initial approach prioritizes a structured and well-established framework that ensures practicality, data availability, and interpretability. 
+
 ### Why Census Tracts?
-Stable & Consistent – Defined by the Census Bureau and updated only every 10 years, ensuring reliable historical comparisons.
-Designed for Homogeneity – Tracts aim to group similar populations and housing types, making them well-suited for real estate analysis.
-Rich Data Availability – Directly linked to Census ACS, FBI crime data, and economic indicators, enabling robust neighborhood scoring.
-Granular but Meaningful – Typically covering 4,000 residents, they provide detailed insights while maintaining statistical reliability.
+* **Stable & Consistent** – Defined by the Census Bureau and updated only every 10 years, ensuring reliable historical comparisons.
+* **Designed for Homogeneity** – Tracts aim to group similar populations and housing types, making them well-suited for real estate analysis.
+* **Rich Data Availability** – Directly linked to Census ACS, FBI crime data, and economic indicators, enabling robust neighborhood scoring.
+* **Granular but Meaningful** – Typically covering 4,000 residents, they provide detailed insights while maintaining statistical reliability.
+
+### Limitations of Census Tracts
+* **Boundaries May Not Align with Real Estate Markets** – Tracts are drawn for demographic and policy purposes, which do not always match how housing markets function.
+* **Not Updated Frequently** – While stable, tract boundaries change only once per decade, potentially lagging behind real estate trends.
+* **Size Variability** – While generally small, some tracts in less populated areas can be quite large, reducing precision.
+
+Despite these limitations, Census Tracts remain a widely used and interpretable geographic unit that allows us to leverage existing data sources efficiently.
 
 ### Why Not ZIP Codes (ZCTAs)?
-Not Fixed Boundaries – USPS ZIP Codes frequently change, making them unreliable for long-term tracking.
-Too Large & Diverse – Many ZIPs contain mixed housing stock, reducing their usefulness for defining distinct investment areas.
-Lack of Demographic Data – While real estate platforms use ZIPs for home prices and rental yield, socio-economic data (e.g., income, employment) is not well-aligned with ZIP boundaries.
+* **Too Large & Diverse** – Many ZIPs contain mixed housing stock, reducing their usefulness for defining distinct investment areas.
+* **Lack of Demographic Data** – While real estate platforms use ZIPs for home prices and rental yield, socio-economic data (e.g., income, employment) is not well-aligned with ZIP boundaries.
 
 ### Why Not Dynamically Generated Neighborhoods?
-Too Complex for an MVP – While clustering methods (e.g., K-Means) could define data-driven neighborhoods, they introduce unnecessary complexity.
-Harder to Interpret – Unlike Census Tracts, dynamically generated areas do not align with public datasets, making analysis less comparable.
+* **Too Complex for an MVP** – While clustering methods (e.g., K-Means) could define data-driven neighborhoods, they introduce unnecessary complexity.
+* **Harder to Interpret** – Unlike Census Tracts, dynamically generated areas do not align with public datasets, making analysis less comparable.
 
 ## Factors
 ## Score

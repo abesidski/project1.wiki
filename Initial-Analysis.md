@@ -79,5 +79,12 @@ Since this is an initial approach, I acknowledge that some data sources may:
 * **Be less relevant than expected** – Factors will be revised based on practical effectiveness in valuation models.
 
 ## Score
+The score is computed as a weighted sum of selected factors. Since factors use different scales, a normalization process needs to be researched and then applied to ensure comparability of factors and to ensure score comparability across regions.
 
-# Reference Data
+Factor weights can be assigned using an initial expert-driven approach, with the potential for regression-based optimization in the future:
+
+* **Expert-Driven Weighting (Initial Implementation)** – The first iteration will use weights based on real estate analyst insights and industry knowledge. These will be fine-tuned through iterative testing and validation.
+* **Regression-Based Weighting (Future Optimization)** – If sufficient historical data on home valuations and rental performance becomes available, a regression analysis will be performed to determine the statistical impact of each factor on investment returns. This would allow for data-driven weight adjustments, improving accuracy.
+
+# Next Steps
+## Reference Data

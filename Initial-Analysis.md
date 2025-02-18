@@ -53,6 +53,31 @@ Despite these limitations, Census Tracts remain a widely used and interpretable 
 * **Harder to Interpret** – Unlike Census Tracts, dynamically generated areas do not align with public datasets, making analysis less comparable.
 
 ## Factors
+
+The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs. However, factors may be adjusted or replaced if data availability or effectiveness in practice proves insufficient.
+
+### Economic Strength
+* Median Household Income (Census ACS, Tract-Level, Annual Update) – Higher income suggests greater affordability and rental stability.
+* Unemployment Rate (Census ACS, Tract-Level, Annual Update) – High unemployment can indicate economic instability and rental risk.
+### Real Estate Market
+* Home Price Appreciation (Redfin API, Zip-Level, Monthly Update) – Tracks housing market growth, signaling desirability and investment potential.
+* Rental Yield (HUD FMR API, Zip-Level, Annual Update; Zillow API, Zip-Level, Monthly Update) – Measures potential rental income relative to home prices. Will be interpolated to Census Tract level using address-weighted allocation.
+### Market Liquidity
+* Days on Market (Redfin API, Zip-Level, Monthly Update) – Indicates how quickly homes sell, reflecting demand. Will be interpolated to Census Tract level.
+### Livability
+* Crime Rate (FBI UCR API, Metro/County-Level, Annual Update) – High crime can reduce property values and rental demand. Requires interpolation or alternative sources for finer granularity.
+* School Quality (NCES API, School District-Level, Annual Update; GreatSchools API, More Frequent but Paid) – Good schools drive demand for family rentals. Will be assigned to Census Tracts based on school district boundaries.
+
+### Why These Factors?
+These factors were chosen based on their importance in real estate investment decisions and availability from structured datasets. Economic indicators help assess tenant stability and affordability, real estate market factors capture property appreciation and rental income potential, and livability metrics influence long-term demand and property performance.
+
+### Potential Data Gaps and Adjustments
+Since this is an initial approach, I acknowledge that some data sources may:
+
+* **Lack Census Tract granularity** – ZIP-level data will be allocated to Census Tracts when necessary.
+* **Have infrequent updates** – Alternative sources may need to be explored for more real-time insights.
+* **Be less relevant than expected** – Factors will be revised based on practical effectiveness in valuation models.
+
 ## Score
 
 # Reference Data

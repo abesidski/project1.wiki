@@ -54,7 +54,7 @@ Despite these limitations, Census Tracts remain a widely used and interpretable 
 
 ## Factors
 
-The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs. However, factors may be adjusted or replaced if data availability or effectiveness in practice proves insufficient.
+The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore further, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs.  Factors may be adjusted or replaced if data availability or effectiveness proves insufficient.  Additionally, we are working towards and MVP, so this should only be viewed as a starting point.
 
 ### Economic Strength
 * Median Household Income (Census ACS, Tract-Level, Annual Update) – Higher income suggests greater affordability and rental stability.

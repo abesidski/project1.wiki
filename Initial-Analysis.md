@@ -163,12 +163,12 @@ BI mockups are needed to demonstrate that this technology is the right fit for t
 Beyond this initial analysis there are areas that need further development to ensure my proposal aligns with the requirements. The following steps will help refine the approach and demonstrate feasibility:
 
 ## Improve the "Neighborhood Score" by Prioritizing Factors & Evaluating Vendor Data
-Factor Prioritization – Further assessment is required to determine which factors offer the best trade-off between impact, availability, and integration effort.
-Vendor Data Evaluation – ATTOM and CoreLogic provide precomputed real estate metrics (e.g., rental yields, cap rates). We should explore how these compare to public datasets.
+* Factor Prioritization – Further assessment is required to determine which factors offer the best trade-off between impact, availability, and integration effort.
+* Vendor Data Evaluation – ATTOM and CoreLogic appear to provide precomputed real estate metrics (e.g., rental yields). I'll need to reach out to these companies to understand what they can deliver.  Not sure they would be responsive given my use case.
 
 ## Demonstrate Data Integration & Model Readiness for BI Tools
 * Ingest sample property data (using Tricon as an example) and merge it with geographic and financial datasets to confirm feasibility.
-* Ensure geographic alignment, correctly associating properties with Census Tracts and ZIP Codes.
+* Ensure geographic alignment, sensibly associating Census Tracts and ZIP Codes.
 * Structure the data for BI tools, showing that portfolio-wide and property-level insights can be effectively queried and visualized.
 
 ## Refine BI Tool Mockups to Emphasize Portfolio Insights
@@ -177,4 +177,4 @@ Vendor Data Evaluation – ATTOM and CoreLogic provide precomputed real estate m
 
 ## Address Risk Factors & Open Questions
 * Data Availability & Consistency – Acknowledge potential challenges with data completeness, geographic mapping, and merging multiple sources.
-* Alternative Approaches & Future Enhancements – Discuss possible refinements, such as additional financial metrics, that could be explored in later iterations.
+* Alternative Approaches & Future Enhancements – Discuss possible refinements, such as additional financial metrics, that could be explored in later iterations, as well as prospective next steps with this effort.

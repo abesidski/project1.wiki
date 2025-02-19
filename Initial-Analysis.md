@@ -177,4 +177,4 @@ Beyond this initial analysis there are areas that need further development to en
 
 ## Address Risk Factors & Open Questions
 * Data Availability & Consistency – Acknowledge potential challenges with data completeness, geographic mapping, and merging multiple sources.
-* Alternative Approaches & Future Enhancements – Discuss possible refinements, such as additional financial metrics, that could be explored in later iterations, as well as prospective next steps with this effort.
+* Alternative Approaches & Future Enhancements – Discuss possible refinements, such as additional financial metrics, that could be explored in later iterations, and consider how we can build a full valuation solution based on this effort.

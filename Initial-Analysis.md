@@ -67,7 +67,7 @@ Despite these limitations, Census Tracts remain a widely used and interpretable 
 
 ## Factors
 
-The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore further, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs.  Factors may be adjusted or replaced if data availability or effectiveness proves insufficient.  Data sources would have to be researched and tested to confirm their functional and technical viability.  Consistency and accuracy will be key to getting meaningful scores, and I would be inclined to use paid data in situations where free data is either incomplete, requires extensive transformation, or does not instill confidence.  Prices would have to be evaluated in the context of the the overall Stone Ridge SFR business.
+The Neighborhood Score is intended to measure the economic conditions, real estate market strength, and livability of a Census Tract. Given that this is only the initial analysis, these are the factors I plan to explore further, based on their expected relevance to single-family rental (SFR) investments and availability from public or paid APIs.  Factors may be adjusted or replaced if data availability or effectiveness proves insufficient.  Data sources would have to be researched and tested to confirm their functional and technical viability.  Consistency and accuracy will be key to getting meaningful scores, and I would be inclined to use paid data in situations where free data is either incomplete, requires extensive transformation, or does not instill confidence.  Prices would have to be evaluated in the context of the overall Stone Ridge SFR business.
 
 ### Economic Strength
 * Median Household Income (Census ACS, Tract-Level, Annual Update) – Higher income suggests greater affordability and rental stability.
@@ -80,7 +80,7 @@ The Neighborhood Score is intended to measure the economic conditions, real esta
 * Days on Market (Redfin API, Zip-Level, Monthly Update) – Indicates how quickly homes sell, reflecting demand. Will be interpolated to Census Tract level.
 ### Livability
 * Crime Rate (FBI UCR API, Metro/County-Level, Annual Update) – High crime can reduce property values and rental demand. Requires interpolation or alternative sources for finer granularity.
-* School Quality (NCES API, School District-Level, Annual Update; GreatSchools API, More Frequent but Paid) – Good schools drive demand for family rentals. Will be assigned to Census Tracts based on school district boundaries.
+* School Quality (NCES API, School District-Level, Annual Update; GreatSchools API, More Frequent but Paid) – Good schools drive demand for family rentals. 
 
 ### Why These Factors?
 These factors were chosen based on their importance in real estate investment decisions and availability from structured datasets. Economic indicators help assess tenant stability and affordability, real estate market factors capture property appreciation and rental income potential, and livability metrics influence long-term demand and property performance.
@@ -107,6 +107,7 @@ Factor weights can be assigned using an initial expert-driven approach, with the
 The problem statement calls for analysis of portfolio properties, which requires in-house information on holdings and their performance.  Since gathering this data is outside the scope of our project I will only describe roughly what is needed, and how to store it for analysis.  First, we need to collect property characteristics (year_built, location, bedrooms, bathrooms, etc...).  Second, we will need the financial metrics relevant to the real estate desk (rental income, operating expenses, market value, etc...).    The data will be stored across two tables:
 * property - { PK property_id, lat, long, address, bedrooms, bathrooms, year_built, etc... }
 * position - { PK date, PK property_id, rental_income, property_value, operating_expenses, etc... }.  
+
 The idea is to snapshot the relevant metrics on dates of interest.  It could be that we only run real estate analysis monthly due to illiquidity of the market, but the model is flexible.  The exact time frames over which these performance metrics are calculated needs to be researched as well (e.g. rental income over last month, last year, or other)
 
 ## Analysis tools
@@ -124,7 +125,8 @@ We need a GIS-enabled database to handle spatial queries and integrate with exte
 * has full GIS capabilities for spatial joins, mapping Census Tracts, ZIPs, and properties.
 * is Cost-effective and open-source compared to proprietary solutions.
 * natively integrates with Tableau and Power BI for analysis.
-* has AWS-managed options simplify scaling and maintenance.
+* has AWS-managed options simplifying maintenance.
+
 Other options can be considered in the future, but will not be a focus of this project due to time constraints.
 
 ## External Data
@@ -143,7 +145,7 @@ We will implement an automated pipeline to retrieve, clean, and integrate extern
 Key processing steps:
 
 * **Automated Retrieval** – APIs like Census, Redfin, and HUD will be queried at regular intervals (e.g., monthly for real estate, annually for Census). Batch downloads will be used where APIs are unavailable.
-* **Staging & Cleaning** – Incoming data will be stored in raw form, and checked for missing values or bad data prior to loading into final tables.  An interesting question will be how to normalize factor data, because we would like to compare neighborhood scores across regions, and therefore individual factors would have to be comparable across regions as well.
+* **Staging & Cleaning** – Incoming data will be stored in raw form, and checked for missing or bad values prior to loading into final tables.  An interesting question will be how to normalize factor data, because we would like to compare neighborhood scores across regions, and therefore individual factors would have to be comparable across regions as well.
 * **Geographic Mapping** – ZIP or county-level data (e.g., home prices, rental yields) will be allocated to Census Tracts.
 
 ## BI Tool

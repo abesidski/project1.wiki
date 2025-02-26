@@ -113,7 +113,7 @@
   Deliver a set of tools to aggregate portfolio data, filter by key dimensions, compare regions, and enable drill-down analysis to individual properties within the Tricon real estate portfolio.
 
 - **Approach**:  
-  Leverage Tableau for its rapid deployment, robust geospatial capabilities, and seamless integration with PostGIS databases. Alternatives such as Power BI were evaluated but deferred due to time constraints and potential limitations in geospatial functionality, though they remain options for future consideration.
+  Leverage Tableau for its rapid deployment, robust geospatial capabilities, and seamless integration with PostGIS databases. We agreed to defer evaluation of alternatives such as Power BI due to time constraints, though they remain options for future consideration.
 
 - **Data Source**:  
   Utilize four PostGIS tables—`neighborhood`, `property`, `neighborhood_snapshot`, and `position`—containing a single snapshot of Tricon portfolio homes. Key elements include:  

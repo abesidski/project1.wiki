@@ -233,8 +233,11 @@
 ## Technical Roadmap
 TBD
 
-## Risks Factors
-TBD
+## Risk Factors
+- **Data Quality and Availability**: The project depends on Census Tract-level data, and gaps or unreliability could impact scoring accuracy; we also need to reach out to vendors like CoreLogic and ATTOM to understand what they have, as it could make the project substantially better, but change data assumptions meaningfully.
+- **Factor Sensitivity**: Fixed factors and a naïve normalization approach may not fit all regions, potentially skewing accuracy.
+- **Granularity Gaps**: Census Tract data might miss small-scale trends, reducing valuation precision.
+- **User Adoption**: Without input from the real estate desk, the system may not align with their needs, risking low adoption.
 
 ## What We Learned
 TBD

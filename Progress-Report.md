@@ -105,11 +105,11 @@
 - **Data Source**:  
   Utilize four PostGIS tables—`neighborhood`, `property`, `neighborhood_snapshot`, and `position`—containing a single snapshot of Tricon portfolio homes. Key elements include:  
   - **Geographic Attributes**: State, county, and neighborhood, enabling filtering and analysis at multiple regional levels.  
-  - **Key Data Points**: Rent, estimated property value, neighborhood score, and regional Gross Rent Multiplier (GRM).  
+  - **Key Data Points**: Rent, estimated property value, neighborhood score.  
   - **Additional Factors**: Median income, median home value, ZORI rent estimates, and UCR crime statistics.
 
 - **Tableau POC**:  
-  The proof of concept will validate Tableau’s connectivity with the PostGIS tables and explore the following visualizations within the project’s time constraints:  
+  The proof of concept will validate Tableau’s connectivity with the PostGIS tables and explore the following visualizations within the project’s time constraints.  Note that I have no prior experience with Tableau and will do what time permits.
   - **Portfolio Overview Dashboard**:  
     Displays aggregated metrics such as total estimated value, total monthly rent, and average rental yield for a comprehensive portfolio snapshot.  
   - **Regional Comparison Pivot Table**:  

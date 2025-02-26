@@ -19,7 +19,7 @@
 - Spatial joins used NAD83 CRS (EPSG:4269) to match the Census Bureau’s data storage format.
 
 ### Score Data Inputs
-- **ACS Median Income:**
+- **ACS (American Community Survey) Median Income:**
   - **Level:** Census Tract
   - **Purpose:** Measures tenant affordability and economic stability.
   - **Source:** Census REST API (api.census.gov)

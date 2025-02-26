@@ -2,7 +2,7 @@
 
 ## Overview
 - The development on Part 1 is complete
-  - All code to be pushed to GitHub
+  - All code to be pushed to GitHub after additional testing
   - Detailed explanation below
 - Part 2 work is next
   - Will attempt a Tableau POC with a few visualizations

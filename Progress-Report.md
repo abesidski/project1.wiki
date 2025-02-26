@@ -119,7 +119,7 @@
   Utilize four PostGIS tables—`neighborhood`, `property`, `neighborhood_snapshot`, and `position`—containing a single snapshot of Tricon portfolio homes. Key elements include:  
   - **Geographic Attributes**: State, county, and neighborhood, enabling filtering and analysis at multiple regional levels.  
   - **Key Data Points**: Rent, estimated property value, neighborhood score.  
-  - **Additional Factors**: Median income, median home value, ZORI rent estimates, and UCR crime statistics.
+  - **Additional Factors**: Median income, median home value.
 
 - **Tableau POC**:  
   The proof of concept will validate Tableau’s connectivity with the PostGIS tables and explore the following visualizations within the project’s time constraints.  Note that I have no prior experience with Tableau and will do what time permits.
@@ -150,7 +150,7 @@
 - Home valuation is a new domain for me.
 - Started with basic valuation concepts and built up from there.
 - Researched using diverse sources: Google, ChatGPT, YouTube to understand SFR dynamics and industry practices.
-- Validated reasoning by mapping out the full workflow—data inputs to Neighborhood Score to valuation—to ensure all components align logically.
+- Validated reasoning by mapping out the full workflow - data inputs to Neighborhood Score to valuation — to ensure all components align logically.
 
 ### Neighborhood Definition
 - Chose **Census Tracts** for consistent, homogeneous areas.

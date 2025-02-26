@@ -211,3 +211,21 @@
   - **`neighborhood_snapshot`**: Captures time-dependent data, such as neighborhood factors (e.g., income levels, crime rates) and score.  
 - **Purpose**: This star schema design simplifies queries and enhances performance for business intelligence (BI) tools by organizing data efficiently for aggregation and analysis.  
 - **Diagram**: A diagram will be included here to visually illustrate the star schema and its table relationships.  
+
+## Analysis Tools
+- **General Capabilities:**
+  - BI tools typically support aggregation, filtering, and visualization of large datasets.
+  - May offer drill-down features (e.g., from region to property) and spatial mapping.
+- **Cautions:**
+  - Specific capabilities vary by tool; assumptions are avoided here.
+
+## Tableau POC
+- **Why Tableau:**
+  - Chosen for PostGIS connectivity, ease of use, and visualization features.
+- **Planned Dashboards:**
+  - **Portfolio Overview:** Total value, rent, and yield aggregates.
+  - **Regional Comparison:** Metrics by state/county with filters.
+  - **Property Details:** Filterable list with drill-down to individual homes.
+  - **Map Visualization:** Properties plotted, color-coded by metrics (e.g., yield).
+- **Scope:**
+  - Limited by time and my lack of prior Tableau experience; wireframes will supplement incomplete dashboards.

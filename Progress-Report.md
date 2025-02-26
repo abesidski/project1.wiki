@@ -117,7 +117,7 @@
   - **Property Details Table with Drill-Down**:  
     Provides a filterable list of portfolio homes (e.g., by state, county, neighborhood, or score ranges), with the ability to drill down into individual property details like rent, estimated value, and GRM.  
   - **Geospatial Map of Portfolio Properties**:  
-    Plots properties on a map, color-coded by metrics such as rental yield, estimated value, or GRM, with interactive filters for geographic attributes (state, county, neighborhood).  
+    Plots properties on a map, color-coded by metrics such as rental yield, or estimated value, with interactive filters for geographic attributes (state, county, neighborhood).  
 
   For any visualizations not fully implemented within the POC due to time limitations, wireframes will be created to outline their design and functionality for future development.
 

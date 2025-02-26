@@ -229,3 +229,15 @@
   - **Map Visualization:** Properties plotted, color-coded by metrics (e.g., yield).
 - **Scope:**
   - Limited by time and my lack of prior Tableau experience; wireframes will supplement incomplete dashboards.
+
+## Technical Roadmap
+TBD
+
+## Risks Factors
+TBD
+
+## What We Learned
+TBD
+
+## Challenges Encountered
+TBD

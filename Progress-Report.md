@@ -180,7 +180,7 @@
 
 ### Neighborhood Scoring
 - **Normalization**: Each factor (e.g., income, home value, rent, crime) is normalized using z-scores to ensure consistent scaling across different metrics.
-- **Weighting**: Factors are combined linearly with equal weights to keep the proof-of-concept (POC) simple and straightforward.
+- **Weighting**: Factors are combined linearly with equal weights to keep the proof-of-concept (POC) simple and straightforward: `(1/4) * (z_income + z_home_value + z_rent + z_crime)`.
 - **Production Considerations**: The production implementation will differ from this POC approach, incorporating refined weights and normalization techniques (e.g., regional adjustments or appreciation metrics) to better reflect real-world conditions.
 - **Flexibility**: The scoring framework is designed to be adaptable, allowing customization based on input from the real estate team to meet specific valuation needs.
 

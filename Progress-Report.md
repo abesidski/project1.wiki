@@ -4,8 +4,9 @@
 - The development on Part 1 is complete
   - All code to be pushed to GitHub
   - Detailed explanation below
-- Part 2 work outlined below and is next
-  - Will attempt a Tableau POC for a few visualizations
+- Part 2 work is next
+  - Will attempt a Tableau POC with a few visualizations
+  - Detailed explanation below
 - Presentation structure outlined below
 
 ## Part 1 - Neighborhood Score

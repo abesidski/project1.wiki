@@ -134,7 +134,7 @@
 
   For any visualizations not fully implemented within the POC due to time limitations, wireframes will be created to outline their design and functionality for future development.
 
-## Progress Report Presentation Outline (45 min + 15 min Q&A)
+## Presentation Outline (45 min + 15 min Q&A)
 
 ### Introduction
 - **Recap project objectives**:

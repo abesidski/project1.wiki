@@ -7,7 +7,7 @@
 
 ### Spatial Data
 - TIGER shapefiles were downloaded for counties, ZIP codes, and Census Tracts.
-- Spatial joins were performed using NAD83 CRS (EPSG:4269) for geographic consistency.
+- Spatial joins used NAD83 CRS (EPSG:4269) to match the Census Bureau’s data storage format.
 
 ### Score Data Inputs
 - **ACS Median Income:**

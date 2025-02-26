@@ -238,6 +238,7 @@ TBD
 - **Factor Sensitivity**: Fixed factors and a naïve normalization approach may not fit all regions, potentially skewing accuracy.
 - **Granularity Gaps**: Census Tract data might miss small-scale trends, reducing valuation precision.
 - **User Adoption**: Without input from the real estate desk, the system may not align with their needs, risking low adoption.
+- TBD
 
 ## What We Learned
 TBD

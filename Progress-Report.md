@@ -44,8 +44,8 @@
   - **Details:** Captures 90% of values to limit outlier impact.
   - **Note:** Naive approach due to time constraints; sufficient for a proof-of-concept (POC).
 - **Score:**
-  - Linear combination of factors with arbitrarily chosen equal weights (25% each), producing a 0-100 score.
-  - Production factor considerations will be discussed in the presentation but aren’t key for technical implementation.
+  - Linear combination of factors with arbitrarily chosen equal weights (25% each), producing a 0-100 score.  Naive approach assuming low factor correlation.
+  - Production factor considerations will be discussed in the presentation but aren’t key for the technical implementation.  
 
 ### Tricon Data
 - **Source:** Scraped rental property data from Tricon Residential’s website.

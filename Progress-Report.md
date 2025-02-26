@@ -44,7 +44,9 @@
   - **Median Income:** Reflects economic stability and tenant affordability.
   - **Median Home Value:** Indicates long-term market strength and investment potential.
   - **ZORI Rent:** Tracks rental market trends and pricing potential.
+    - Because Zillow data is at ZIP level, we use ST_Intersection to find the dominant ZIP for a given neighborhood, and use its data.
   - **UCR Crime:** Measures safety and livability (lower is better).
+    - Because UCR data is at state level, we join it to tracts using reference data.
 - **Normalization Approach:**
   - **Z-Score Method:** Uses z-scores to normalize factors across all Census Tracts, scaled to 0-100 (50 is average, crime inverted).
   - **Details:** Captures 90% of values to limit outlier impact.

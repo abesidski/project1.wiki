@@ -189,3 +189,25 @@
 - Compute **GRM (Gross Rent Multiplier)** at ZIP level: `GRM = ZHVI / (ZORI × 12)`, a standard metric showing years of rent to match home value.
 - Apply Neighborhood Score via a neighborhood multiplier, using a simplified z-score to adjust GRM for neighborhood quality.
 - Calculate **Estimated Home Value**: `Estimated Home Value = Tricon Rent × 12 × GRM × Neighborhood Multiplier`, combining Tricon’s rent, regional GRM, and a local score adjustment.
+
+### POC Architecture
+- **System Diagram**: Include a diagram to show the POC’s structure.
+- **Data Pipeline**: Bash and Python scripts fetch data and stage it into the database; stored procedures handle the business logic and fill final tables for BI use.
+- **Spatial Integration**: PostGIS handles joins across Census Tracts and ZIP codes, using NAD83-aligned TIGER shapefiles for accurate geospatial analysis.
+- **Cloud Infrastructure**: Hosted on AWS EC2 for compute power and RDS for the Postgres/PostGIS database, providing scalability and smooth integration with cloud resources.
+
+### Database Selection
+- **Postgres with PostGIS**: Chosen for its spatial data capabilities, ideal for handling Census Tracts and coordinate-based data.
+- **Alternative Options**: Considered Amazon's Snowflake and SQL Server, which could also work for this use case; however, in the interest of time, further comparison is left out of this scope.
+- **Compatibility**: Aligns seamlessly with Stone Ridge’s existing Postgres setup, leveraging familiarity and infrastructure.
+- **Scalability**: PostGIS’s spatial indexing, such as R-tree indexes, ensures efficient and fast queries on large geospatial datasets.
+
+### Final Table Structure
+
+- **Star Schema Design**: The database employs a star schema centered around the **`position`** table, which serves as the fact table storing key metrics such as valuation and rent.  
+- **Dimension Tables**: The **`position`** table is linked to the following dimension tables:  
+  - **`property`**: Contains home details, such as address, size, and location.  
+  - **`neighborhood`**: Holds static neighborhood information, including name and geographic boundaries.  
+  - **`neighborhood_snapshot`**: Captures time-dependent data, such as neighborhood factors (e.g., income levels, crime rates) and score.  
+- **Purpose**: This star schema design simplifies queries and enhances performance for business intelligence (BI) tools by organizing data efficiently for aggregation and analysis.  
+- **Diagram**: A diagram will be included here to visually illustrate the star schema and its table relationships.  

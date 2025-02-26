@@ -2,7 +2,9 @@
 
 ## Overview
 - The development on Part 1 is complete
-- Next step is Part 2 and Presentation write up
+  - All code to be pushed to GitHub
+- Part 2 work outlined below and is next
+- Presentation structure outline below
 
 ## Part 1 - Neighborhood Score
 

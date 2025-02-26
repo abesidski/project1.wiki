@@ -134,13 +134,85 @@
 
   For any visualizations not fully implemented within the POC due to time limitations, wireframes will be created to outline their design and functionality for future development.
 
-## Presentation Outline (45 min + 15 Q&A)
-- **Intro (5 min):** Recap, SFR focus.
-- **Vendor Analysis (10 min):** Tableau/Power BI, SFR fit, license vs. build.
-- **Datasets (5 min):** ACS, UCR, ZORI, ATTOM?, costs.
-- **Roadmap (10 min):** Data prep, POC, rollout, timeline.
-- **UI/UX (5 min):** Portfolio, regions, property dashboards.
-- **Risks (5 min):** Data gaps (e.g., UCR), integration, adoption.
-- **Insights (5 min):** Trends, next steps, unlearning.
-- **Wrap-up (5 min):** Feedback ask.
-- **Feedback:** Structure? Focus? Timing?
+## Presentation Outline (45 min + 15 min Q&A)
+
+### Introduction
+- Recap project objectives:
+  - Develop a Neighborhood Score to drive single-family rental home valuation.
+  - Create analysis tools to support portfolio valuation.
+- Address challenges:
+  - Define what constitutes a neighborhood for consistent analysis.
+  - Source data at the neighborhood or compatible geographic level.
+  - Demonstrate that the scoring approach supports home valuation.
+  - Deliver a functional POC under tight time constraints.
+
+### Context
+- Home valuation is a new domain for me.
+- Started with basic valuation concepts and built up from there.
+- Researched using diverse sources: Google, ChatGPT, YouTube to understand SFR dynamics and industry practices.
+- Validated reasoning by mapping out the full workflow—data inputs to Neighborhood Score to valuation—to ensure all components align logically.
+
+### Neighborhood Definition
+- Chose Census Tracts for consistent, homogeneous areas.
+- Designed by Census Bureau to match socio-economic data.
+- Stable, well-established for real estate analysis.
+- Considered ZIPs (too diverse) and dynamic boundaries (too complex).
+
+### Neighborhood Factors
+- Chose representative factors to demonstrate project viability.
+- Table of factors with applicability and effort:
+  - **Income (POC)**: Reflects tenant affordability; low effort via ACS.
+  - **Home Value (POC)**: Shows market strength; low effort via ACS, moderate via ZHVI.
+  - **Rent (POC)**: Indicates rental demand; moderate effort via ZORI.
+  - **Crime (POC)**: Assesses safety; moderate effort via UCR, state-level.
+  - **School Quality**: Impacts renter appeal; high effort, external data needed.
+  - **Employment Rates**: Signals economic stability; moderate effort, Census-based.
+  - **Home Age/Ownership**: Reflects property quality; high effort, detailed sourcing needed.
+
+### Neighborhood Scoring
+- Normalization: Each factor (e.g., income, home value, rent, crime) is normalized using z-scores to ensure consistent scaling across different metrics.
+- Weighting: Factors are combined linearly with equal weights to keep the proof-of-concept (POC) simple and straightforward.
+- Future Refinement: The production implementation will differ from this POC approach. It will include refined weights and normalization techniques, such as regional adjustments or appreciation metrics, to better reflect real-world conditions.
+- Flexibility: The scoring framework is designed to be adaptable, allowing customization based on input from the real estate team to meet specific valuation needs.
+
+### Home Valuation
+- Use ZIP as the broader region for POC valuation, aligning with recent sales data (ZHVI) per requirements.
+- Compute GRM (Gross Rent Multiplier) at ZIP level: GRM = ZHVI / (ZORI × 12), a standard metric showing years of rent to match home value.
+- Apply Neighborhood Score via a neighborhood multiplier, using a simplified z-score to adjust GRM for neighborhood quality.
+
+### Analysis Tools
+- Outline goals: Aggregate, filter, compare, drill down portfolio data.
+- Justify Tableau: Geospatial support, quick deployment.
+- Preview Tableau POC visualizations:
+  - Portfolio dashboard
+  - Regional comparisons
+  - Property details
+  - Geospatial maps
+- Mention wireframes for future enhancements.
+
+### Technical Implementation
+- Summarize architecture: AWS (EC2, RDS with Postgres/PostGIS).
+- Detail automation: Bash/Python scripts for data staging.
+- Highlight BI tables:
+  - `neighborhood`
+  - `property`
+  - `neighborhood_snapshot`
+  - `position`
+
+### Home Valuation Extension
+- Explain inclusion: Simple model to validate solution.
+- Describe approach: Estimated Home Value = Tricon Rent × 12 × GRM × Neighborhood Multiplier.
+- Clarify: GRM from ZHVI/ZORI, multiplier for local adjustment.
+
+### Risks and Mitigation
+- Identify risks: Data gaps, integration issues.
+- Propose mitigation: Fallback data, testing, training.
+
+### Insights and Next Steps
+- Share insights: Score-yield links.
+- Suggest steps: Multi-date data, factor refinement.
+- Reflect: Data-driven vs. subjective evaluation.
+
+### Wrap-up and Feedback
+- Summarize progress and goals.
+- Invite feedback on structure, content, priorities.

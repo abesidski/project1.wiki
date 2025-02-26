@@ -37,12 +37,17 @@
   - **Purpose:** Monitors rental market trends and pricing (e.g., rental demand, competitive pricing, income potential).
   - **Source:** CSV files from Zillow’s research page (https://www.zillow.com/research/data/), due to API delays (10+ days).
   - **Update Frequency:** Monthly; latest value used.
+- **ZHVI (Zillow Home Value Index):**
+  - **Level:** ZIP code
+  - **Purpose:** Estimates typical single-family home values to assess property value trends, enhancing the Neighborhood Score’s insight into housing market dynamics.
+  - **Source:** CSV files from Zillow’s research page (https://www.zillow.com/research/data/), due to API delays (10+ days).
+  - **Update Frequency:** Monthly; latest value used.
 
 ### Factors
 - **Four Factors Used:**
   - These aren’t exhaustive; they demonstrate the types of data relevant for a robust technical design.
-  - **Median Income:** Reflects economic stability and tenant affordability.
-  - **Median Home Value:** Indicates long-term market strength and investment potential.
+  - **ACR Median Income:** Reflects economic stability and tenant affordability.
+  - **ACR Median Home Value:** Indicates long-term market strength and investment potential.
   - **ZORI Rent:** Tracks rental market trends and pricing potential.
     - Because Zillow data is at ZIP level, we use ST_Intersection to find the dominant ZIP for a given neighborhood, and use its data.
   - **UCR Crime:** Measures safety and livability (lower is better).
@@ -72,6 +77,7 @@
     - Neighborhood Multiplier fine-tunes for local quality.
   - Extends the Neighborhood Score to estimate home values using Tricon’s broad dataset.
   - Uses a Gross Rent Multiplier (GRM) scaled by a neighborhood multiplier.
+  - ZORI data is missing for roughly 5% of relevant neighborhoods, leading to missing valuations.
 - **Gross Rent Multiplier (GRM):**
   - Standard industry metric combining home value with annual rent.
   - **Formula:** GRM = ZHVI / (ZORI × 12)

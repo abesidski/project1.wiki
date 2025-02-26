@@ -1,5 +1,9 @@
 # Progress Update
 
+## Overview
+- The development on Part 1 is complete
+- Next step is Part 2 and Presentation write up
+
 ## Part 1 - Neighborhood Score
 
 ### Neighborhood Definition
@@ -90,15 +94,32 @@
   - **position:** Tracks property financials (e.g., rent, estimated value) by date, linked to the other three tables in a STAR schema design.
 - Verified spatial data consistency visually using Quantum Geographic Information System (QGIS) and spot-checked a few homes to ensure valid Tract matching.
 
----
-
 ## Part 2 - Analysis Tools
-- **Goal:** Aggregate, filter, compare regions, drill down to properties.
-- **Plan:** BI tools (e.g., Tableau) over custom build for speed and mapping.
-- **Next:** Test BI tools, Tableau POC with Tricon data.
-- **Feedback:** BI preference? POC priorities?
 
----
+- **Goal**:  
+  Deliver a set of tools to aggregate portfolio data, filter by key dimensions, compare regions, and enable drill-down analysis to individual properties within the Tricon real estate portfolio.
+
+- **Approach**:  
+  Leverage Tableau for its rapid deployment, robust geospatial capabilities, and seamless integration with PostGIS databases. Alternatives such as Power BI were evaluated but deferred due to time constraints and potential limitations in geospatial functionality, though they remain options for future consideration.
+
+- **Data Source**:  
+  Utilize four PostGIS tables—`neighborhood`, `property`, `neighborhood_snapshot`, and `position`—containing a single snapshot of Tricon portfolio homes. Key elements include:  
+  - **Geographic Attributes**: State, county, and neighborhood, enabling filtering and analysis at multiple regional levels.  
+  - **Key Data Points**: Rent, estimated property value, neighborhood score, and regional Gross Rent Multiplier (GRM).  
+  - **Additional Factors**: Median income, median home value, ZORI rent estimates, and UCR crime statistics.
+
+- **Tableau POC**:  
+  The proof of concept will validate Tableau’s connectivity with the PostGIS tables and explore the following visualizations within the project’s time constraints:  
+  - **Portfolio Overview Dashboard**:  
+    Displays aggregated metrics such as total estimated value, total monthly rent, and average rental yield for a comprehensive portfolio snapshot.  
+  - **Regional Comparison Pivot Table**:  
+    A dynamic tool for comparing metrics (e.g., estimated value, rent, rental yield, GRM) across regions, with filters for dimensions like state, county, or ZIP code.  
+  - **Property Details Table with Drill-Down**:  
+    Provides a filterable list of portfolio homes (e.g., by state, county, neighborhood, or score ranges), with the ability to drill down into individual property details like rent, estimated value, and GRM.  
+  - **Geospatial Map of Portfolio Properties**:  
+    Plots properties on a map, color-coded by metrics such as rental yield, estimated value, or GRM, with interactive filters for geographic attributes (state, county, neighborhood).  
+
+  For any visualizations not fully implemented within the POC due to time limitations, wireframes will be created to outline their design and functionality for future development.
 
 ## Presentation Outline (45 min + 15 Q&A)
 - **Intro (5 min):** Recap, SFR focus.
@@ -110,16 +131,3 @@
 - **Insights (5 min):** Trends, next steps, unlearning.
 - **Wrap-up (5 min):** Feedback ask.
 - **Feedback:** Structure? Focus? Timing?
-
----
-
-## Next Steps
-- Adjust per feedback.
-- Test BI tools.
-- Build Tableau POC.
-- Finalize slides.
-
----
-
-## Closing
-- Ready to review. Share availability & input.

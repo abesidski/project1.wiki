@@ -168,6 +168,8 @@
   - **School Quality**: Impacts renter appeal; high effort, external data needed.
   - **Employment Rates**: Signals economic stability; moderate effort, Census-based.
   - **Home Age/Ownership**: Reflects property quality; high effort, detailed sourcing needed.
+- Also discuss alternative data sources like CoreLogic and ATTOM
+  - CoreLogic said that they have much more granular *paid* crime data (down to street level for instance) which can be accessed via their API
 
 ### Neighborhood Scoring
 - Normalization: Each factor (e.g., income, home value, rent, crime) is normalized using z-scores to ensure consistent scaling across different metrics.

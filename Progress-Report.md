@@ -212,14 +212,14 @@
 - **Purpose**: This star schema design simplifies queries and enhances performance for business intelligence (BI) tools by organizing data efficiently for aggregation and analysis.  
 - **Diagram**: A diagram will be included here to visually illustrate the star schema and its table relationships.  
 
-## Analysis Tools
+### Analysis Tools
 - **General Capabilities:**
   - BI tools typically support aggregation, filtering, and visualization of large datasets.
   - May offer drill-down features (e.g., from region to property) and spatial mapping.
 - **Cautions:**
   - Specific capabilities vary by tool; assumptions are avoided here.
 
-## Tableau POC
+### Tableau POC
 - **Why Tableau:**
   - Chosen for PostGIS connectivity, ease of use, and visualization features.
 - **Planned Dashboards:**
@@ -230,20 +230,20 @@
 - **Scope:**
   - Limited by time and my lack of prior Tableau experience; wireframes will supplement incomplete dashboards.
 
-## Technical Roadmap
+### Technical Roadmap
 TBD
 
-## Risk Factors
+### Risk Factors
 - **Data Quality and Availability**: The project depends on Census Tract-level data, and gaps or unreliability could impact scoring accuracy; we also need to reach out to vendors like CoreLogic and ATTOM to understand what they have, as it could make the project substantially better, but change data assumptions meaningfully.
 - **Factor Sensitivity**: Fixed factors and a naïve normalization approach may not fit all regions, potentially skewing accuracy.
 - **Granularity Gaps**: Census Tract data might miss small-scale trends, reducing valuation precision.
 - **User Adoption**: Without input from the real estate desk, the system may not align with their needs, risking low adoption.
 - TBD
 
-## What We Learned
+### What We Learned
 TBD
 
-## Challenges Encountered
+### Challenges Encountered
 TBD
 
-## Q&A
+### Q&A
